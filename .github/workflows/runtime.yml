@@ -20,10 +20,10 @@ jobs:
     outputs:
       needed: ${{ steps.diff.outputs.needed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - id: diff
@@ -38,8 +38,8 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - name: Build portable pinned LGPL FFmpeg libraries
@@ -48,7 +48,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends build-essential curl xz-utils
           node scripts/build-runtime-media.mjs --work "$PWD/media-build" --jobs 4
           node scripts/ci/check-media-glibc.mjs media-build/media-manifest.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: nexus-runtime-media
           path: media-build/media-bundle.tar.xz
@@ -60,8 +60,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
 
@@ -81,7 +81,7 @@ jobs:
         run: node scripts/build-shared-runtime.mjs --work "$PWD/shared-build" --jobs 4
 
       - name: Upload clean-build components and provenance
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: nexus-runtime-components
           path: |
@@ -93,7 +93,7 @@ jobs:
           retention-days: 3
 
       - name: Unpack portable media build
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: nexus-runtime-media
           path: shared-build
@@ -187,7 +187,7 @@ jobs:
           echo "nexus_name=$nexus_name" >> "$GITHUB_ENV"
 
       - name: Upload verified runtime
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: runtime-test-results
           path: |
@@ -201,7 +201,7 @@ jobs:
         run: node scripts/ci/artifact-manifest.mjs write runtime shared-build
 
       - name: Upload runtime candidate (never publish)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: nexus-runtime
           path: |
